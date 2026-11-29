@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    background-color: #F1F5F9;
+    color: #0F172A;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  .font-editorial {
+    font-family: var(--font-display), Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  .tabular-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.hero-midnight {
+  background-color: #0B1120;
+  background-image:
+    radial-gradient(ellipse at 18% 20%, rgba(30, 58, 138, 0.24) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 78%, rgba(15, 118, 110, 0.20) 0%, transparent 55%),
+    radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 18px 18px;
+}
+
+@keyframes subtleReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-editorial {
+  animation: subtleReveal 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.editorial-card {
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.editorial-card:hover {
+  border-color: #CBD5E1;
+}
+
+.citation-pulse {
+  box-shadow: 0 0 0 2px #1D4ED8;
+}

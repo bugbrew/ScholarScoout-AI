@@ -103,7 +103,10 @@ class LinkedInGuestScraper(BaseOpportunityScraper):
                         category=actual_cat,
                         organization=company,
                         url=href,
-                        summary=f"Listed on LinkedIn · Location: {job_loc} · Tailored for {profile.qualification} ({profile.current_stage}).",
+                        summary=(
+                            f"Listed on LinkedIn · Location: {job_loc} · "
+                            f"Tailored for {profile.qualification} ({profile.current_stage})."
+                        ),
                         eligibility_tags=[profile.qualification, job_loc, "LinkedIn"] + profile.skills[:2],
                         source_name=self.name,
                     )
@@ -116,32 +119,61 @@ class LinkedInGuestScraper(BaseOpportunityScraper):
 
 class MultiPortalWebIndexScraper(BaseOpportunityScraper):
     """
-    Surfs Wellfound, Internshala, Unstop, and Buddy4Study via search index queries
-    so login-walled portals still return live direct links matched to qualification.
+    Surfs Wellfound, Internshala, Unstop, Buddy4Study, Coursera, and Swayam via
+    search index queries with strict domain and anti-noise filtering.
     """
 
     name = "Multi-Portal Index (Wellfound / Internshala / Unstop)"
 
     PORTALS_BY_CATEGORY = {
         "internship": [
-            ("Wellfound", "site:wellfound.com/jobs"),
-            ("Internshala", "site:internshala.com/internship"),
-            ("Unstop", "site:unstop.com/internships"),
+            ("Wellfound", "wellfound.com/jobs"),
+            ("Internshala", "internshala.com/internship"),
+            ("Unstop", "unstop.com/internships"),
         ],
         "job": [
-            ("Wellfound", "site:wellfound.com/jobs"),
-            ("LinkedIn", "site:linkedin.com/jobs/view"),
-            ("Unstop", "site:unstop.com/jobs"),
+            ("Wellfound", "wellfound.com/jobs"),
+            ("LinkedIn", "linkedin.com/jobs/view"),
+            ("Unstop", "unstop.com/jobs"),
         ],
         "scholarship": [
-            ("Buddy4Study", "site:buddy4study.com/scholarship"),
-            ("Unstop", "site:unstop.com/scholarships"),
+            ("Buddy4Study", "buddy4study.com/scholarship"),
+            ("Unstop", "unstop.com/scholarships"),
         ],
         "course": [
-            ("Coursera", "site:coursera.org/learn"),
-            ("NPTEL / Swayam", "site:swayam.gov.in"),
+            ("Coursera", "coursera.org/learn"),
+            ("NPTEL / Swayam", "swayam.gov.in"),
         ],
     }
+
+    PORTAL_DOMAINS = {
+        "Wellfound": ("wellfound.com",),
+        "Internshala": ("internshala.com",),
+        "Unstop": ("unstop.com",),
+        "Buddy4Study": ("buddy4study.com",),
+        "LinkedIn": ("linkedin.com",),
+        "Coursera": ("coursera.org",),
+        "NPTEL / Swayam": ("swayam.gov.in", "nptel.ac.in"),
+    }
+
+    BLOCKED_DOMAINS = (
+        "youtube.com",
+        "youtu.be",
+        "wikipedia.org",
+        "britannica.com",
+        "facebook.com",
+        "instagram.com",
+    )
+
+    JUNK_PHRASES = (
+        "letter b",
+        "letters of the alphabet",
+        "sounds of the alphabet",
+        "super simple abcs",
+        "disambiguation",
+        "alphabet, phonetics",
+        "latin alphabet",
+    )
 
     def scrape(self, profile: UserProfile, category: str) -> List[Opportunity]:
         cat = category.lower()
@@ -150,13 +182,29 @@ class MultiPortalWebIndexScraper(BaseOpportunityScraper):
             return []
 
         results: List[Opportunity] = []
+        qual_clean = re.sub(r"[^a-zA-Z0-9\s]", " ", profile.qualification).strip()
         skill_str = " ".join(profile.skills[:2])
         loc_str = profile.location or ""
 
-        for portal_name, site_filter in portals:
-            query = f"{site_filter} {profile.qualification} {skill_str} {cat} {loc_str}".strip()
-            hits = self._query_bing_rss(query, limit=5)
+        for portal_name, site_path in portals:
+            allowed_domains = self.PORTAL_DOMAINS.get(portal_name, ())
+            query = (
+                f"site:{site_path} {qual_clean} {skill_str} {cat} {loc_str} "
+                f"-wikipedia -youtube -britannica -alphabet"
+            ).strip()
+            hits = self._query_bing_rss(query, limit=6)
+
             for hit in hits:
+                url_lower = hit["url"].lower()
+                combined_text = f"{hit['title']} {hit['summary']} {url_lower}".lower()
+
+                if any(bad in url_lower for bad in self.BLOCKED_DOMAINS):
+                    continue
+                if allowed_domains and not any(dom in url_lower for dom in allowed_domains):
+                    continue
+                if any(junk in combined_text for junk in self.JUNK_PHRASES):
+                    continue
+
                 results.append(
                     Opportunity(
                         title=hit["title"],
@@ -171,8 +219,8 @@ class MultiPortalWebIndexScraper(BaseOpportunityScraper):
 
         return results
 
-    def _query_bing_rss(self, query: str, limit: int = 5) -> List[dict]:
-        """Bing RSS search endpoint reliably returns clean titles, URLs, and snippets without CAPTCHAs."""
+    def _query_bing_rss(self, query: str, limit: int = 6) -> List[dict]:
+        """Bing RSS search endpoint returning titles, URLs, and snippets."""
         url = f"https://www.bing.com/search?format=rss&q={quote_plus(query)}"
         items: List[dict] = []
         try:
@@ -383,7 +431,10 @@ class ScholarshipDirectoryScraper(BaseOpportunityScraper):
                 category="scholarship",
                 organization="Government of India",
                 url="https://scholarships.gov.in/",
-                summary="Official portal for AICTE Pragati, Saksham, Post-Matric, and Merit-cum-Means scholarships for UG/PG students.",
+                summary=(
+                    "Official portal for AICTE Pragati, Saksham, Post-Matric, and Merit-cum-Means "
+                    "scholarships for UG/PG students."
+                ),
                 eligibility_tags=["B.Tech", "Undergraduate", "12th Pass", "India", "AICTE"],
                 source_name="Verified Portal",
             ),
@@ -392,7 +443,10 @@ class ScholarshipDirectoryScraper(BaseOpportunityScraper):
                 category="scholarship",
                 organization="AICTE",
                 url="https://www.aicte-india.org/schemes/students-development-schemes",
-                summary="Financial support scholarships for students enrolled in AICTE-approved technical degree and diploma programs.",
+                summary=(
+                    "Financial support scholarships for students enrolled in AICTE-approved technical "
+                    "degree and diploma programs."
+                ),
                 eligibility_tags=["B.Tech", "Undergraduate", "Engineering", "AICTE", "India"],
                 source_name="Verified Portal",
             ),
@@ -401,7 +455,10 @@ class ScholarshipDirectoryScraper(BaseOpportunityScraper):
                 category="scholarship",
                 organization="Buddy4Study",
                 url="https://www.buddy4study.com/scholarships",
-                summary="Aggregates corporate CSR, merit-based, and STEM scholarships for school, undergraduate, and postgraduate students.",
+                summary=(
+                    "Aggregates corporate CSR, merit-based, and STEM scholarships for school, "
+                    "undergraduate, and postgraduate students."
+                ),
                 eligibility_tags=["B.Tech", "B.Sc", "12th Pass", "Undergraduate", "Postgraduate", "STEM"],
                 source_name="Verified Portal",
             ),
