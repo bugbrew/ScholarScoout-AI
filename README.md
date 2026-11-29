@@ -106,6 +106,8 @@ Click Update & Re-Scout (or Discover) to query http://localhost:8000 and explore
 --- 
 
 ### 🧩 Core Modules
+---
+
 Module / Path	Responsibility
 curator/app.py	API / application interface layer
 curator/main.py	Backend entry point and server startup
@@ -119,6 +121,8 @@ web/src/app/page.tsx	Main interactive workspace (Discover, Career Guidance, AI R
 ---
 
 ### 🔧 Quick Troubleshooting
+---
+
 Backend not reachable: Verify the backend is listening on http://localhost:8000 and allows requests from http://localhost:3000.
 
 Port conflict: Run Next.js on a different port with npm run dev -- -p 3001, or update API_BASE in web/src/app/page.tsx if your backend runs on another host/port.
@@ -126,6 +130,8 @@ Port conflict: Run Next.js on a different port with npm run dev -- -p 3001, or u
 ---
 
 ### 🔮 Future Scope
+---
+
 Expanded live portal connectors and automated deadline alerts
 
 Deeper multi-document / PDF requirement parsing
@@ -137,9 +143,13 @@ Saved multi-profile presets for different academic stages
 ---
 
 ### 👩‍💻 Contributors
+---
+
 Developed as an academic project.
 
 ---
 
 ### 📄 License
+---
+
 License not yet specified.
