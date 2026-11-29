@@ -81,7 +81,7 @@ source .venv/bin/activate
 ```
 4. Install dependencies:
 ```
-pip install -r ../requirements.txt
+pip install -r requirements.txt
 ```
 (If fastapi, uvicorn, or httpx are not included in requirements.txt, run pip install fastapi uvicorn httpx.)
 
