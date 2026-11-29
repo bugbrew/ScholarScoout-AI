@@ -56,3 +56,56 @@ ScholarScout-AI/
 │           └── page.tsx
 ├── .gitignore
 └── README.md
+
+🚀 Getting Started
+1. Clone the repository
+Bash
+git clone [https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git](https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git)
+cd ScholarScout-AI
+2. Set up and run the backend API (http://localhost:8000)
+Bash
+python -m venv .venv
+Activate the virtual environment:
+
+Windows (PowerShell):
+
+PowerShell
+.venv\Scripts\Activate.ps1
+macOS / Linux:
+
+Bash
+source .venv/bin/activate
+Install Python dependencies and start the backend server:
+
+Bash
+pip install -r curator/requirements.txt
+python curator/main.py
+3. Install and run the web frontend
+Bash
+cd web
+npm install
+npm run dev
+🧩 Core Modules
+Module / Path	Responsibility
+curator/app.py	API / application interface layer
+curator/main.py	Backend entry point and server startup
+curator/engine.py	Opportunity curation, eligibility evaluation, and synthesis logic
+curator/scrapers.py	Collects opportunity and research data from web sources
+curator/citations.py	Generates source references and academic citations
+curator/database.py	Handles persistence for bookmarks, history, and records
+curator/models.py	Defines structured data models and schemas
+web/src/app/page.tsx	Main interactive workspace (Discover, Career Guidance, AI Research, Tracker, History, Evaluation)
+🔮 Future Scope
+Expanded live portal connectors and automated deadline alerts
+
+Deeper multi-document / PDF requirement parsing
+
+Exportable application checklists and citation bundles (IEEE / BibTeX)
+
+Saved multi-profile presets for different academic stages
+
+👩‍💻 Contributors
+Developed as an academic project.
+
+📄 License
+License not yet specified.
