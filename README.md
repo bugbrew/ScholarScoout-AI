@@ -55,48 +55,49 @@ ScholarScout-AI/
 └── README.md
 ```
 ## 🚀 Getting Started & How to Start
-
 1. Clone the repository
 ```
 git clone [https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git](https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git)
 cd ScholarScout-AI
 ```
-2. Create a virtual environment and install backend dependencies
+
+## Starting the Backend
+
+2. **Navigate to the `curator` directory:**
+   ```bash
+   cd curator
+   
+3. Create and activate a virtual environment:
 ```
 python -m venv .venv
 ```
-Activate the virtual environment:
-Windows (PowerShell):
+# Windows (PowerShell)
 ```
 .venv\Scripts\Activate.ps1
 ```
-macOS / Linux:
+# macOS / Linux
 ```
 source .venv/bin/activate
 ```
-Install Python packages:
+4. Install dependencies:
 ```
-pip install -r curator/requirements.txt
+pip install -r ../requirements.txt
+```
+(If fastapi, uvicorn, or httpx are not included in requirements.txt, run pip install fastapi uvicorn httpx.)
+
+5.Start the FastAPI server:
+```
+uvicorn api:app --reload --port 8000
 ```
 
-3. Start the Backend API Server (http://localhost:8000)
-   
-From the root ScholarScout-AI directory with your virtual environment activated:
-```
-python curator/main.py
-```
-(If your backend uses FastAPI/Uvicorn directly and main.py does not launch the server automatically, run:)
-```
-uvicorn curator.app:app --reload --port 8000
-```
-4. Start the Frontend Web App (http://localhost:3000)
+6. Start the Frontend Web App (http://localhost:3000)
 Open a second terminal, navigate to the web folder, install packages, and start the dev server:
 ```
 cd web
 npm install
 npm run dev
 ```
-5. Open and Use the App
+7. Open and Use the App
 Visit http://localhost:3000 to open ScholarScout AI.
 
 Fill in or adjust your Student Profile in the left sidebar (age, CGPA/percentage, education level, skills, courses, experience, and career interests).
