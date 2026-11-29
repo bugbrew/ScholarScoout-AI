@@ -34,9 +34,6 @@ Finding relevant scholarships, fellowships, and technical roles often requires j
 * **Data & Scraping:** Modular Python scraping, curation, citation, and persistence layer
 
 ---
-
-## 📁 Project Structure
-
 ```text
 ScholarScout-AI/
 ├── curator/
@@ -56,56 +53,42 @@ ScholarScout-AI/
 │           └── page.tsx
 ├── .gitignore
 └── README.md
+```
+## 🚀 Getting Started & How to Start
 
-🚀 Getting Started
 1. Clone the repository
-Bash
+```
 git clone [https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git](https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git)
 cd ScholarScout-AI
-2. Set up and run the backend API (http://localhost:8000)
-Bash
+```
+```
+2. Create a virtual environment and install backend dependencies
 python -m venv .venv
+```
 Activate the virtual environment:
-
+```
 Windows (PowerShell):
-
-PowerShell
 .venv\Scripts\Activate.ps1
+
 macOS / Linux:
-
-Bash
 source .venv/bin/activate
-Install Python dependencies and start the backend server:
-
-Bash
+```
+```
+Install Python packages:
 pip install -r curator/requirements.txt
+```
+```
+3. Start the Backend API Server (http://localhost:8000)
+From the root ScholarScout-AI directory with your virtual environment activated:
 python curator/main.py
-3. Install and run the web frontend
-Bash
+(If your backend uses FastAPI/Uvicorn directly and main.py does not launch the server automatically, run:)
+
+uvicorn curator.app:app --reload --port 8000
+```
+4. Start the Frontend Web App (http://localhost:3000)
+Open a second terminal, navigate to the web folder, install packages, and start the dev server:
+```
 cd web
 npm install
 npm run dev
-🧩 Core Modules
-Module / Path	Responsibility
-curator/app.py	API / application interface layer
-curator/main.py	Backend entry point and server startup
-curator/engine.py	Opportunity curation, eligibility evaluation, and synthesis logic
-curator/scrapers.py	Collects opportunity and research data from web sources
-curator/citations.py	Generates source references and academic citations
-curator/database.py	Handles persistence for bookmarks, history, and records
-curator/models.py	Defines structured data models and schemas
-web/src/app/page.tsx	Main interactive workspace (Discover, Career Guidance, AI Research, Tracker, History, Evaluation)
-🔮 Future Scope
-Expanded live portal connectors and automated deadline alerts
-
-Deeper multi-document / PDF requirement parsing
-
-Exportable application checklists and citation bundles (IEEE / BibTeX)
-
-Saved multi-profile presets for different academic stages
-
-👩‍💻 Contributors
-Developed as an academic project.
-
-📄 License
-License not yet specified.
+```
