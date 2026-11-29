@@ -61,15 +61,16 @@ ScholarScout-AI/
 git clone [https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git](https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git)
 cd ScholarScout-AI
 ```
-```
 2. Create a virtual environment and install backend dependencies
+```
 python -m venv .venv
 ```
 Activate the virtual environment:
 ```
 Windows (PowerShell):
 .venv\Scripts\Activate.ps1
-
+```
+```
 macOS / Linux:
 source .venv/bin/activate
 ```
@@ -77,12 +78,15 @@ source .venv/bin/activate
 Install Python packages:
 pip install -r curator/requirements.txt
 ```
-```
-3. Start the Backend API Server (http://localhost:8000)
-From the root ScholarScout-AI directory with your virtual environment activated:
-python curator/main.py
-(If your backend uses FastAPI/Uvicorn directly and main.py does not launch the server automatically, run:)
 
+3. Start the Backend API Server (http://localhost:8000)
+   
+From the root ScholarScout-AI directory with your virtual environment activated:
+```
+python curator/main.py
+```
+(If your backend uses FastAPI/Uvicorn directly and main.py does not launch the server automatically, run:)
+```
 uvicorn curator.app:app --reload --port 8000
 ```
 4. Start the Frontend Web App (http://localhost:3000)
@@ -92,3 +96,39 @@ cd web
 npm install
 npm run dev
 ```
+5. Open and Use the App
+Visit http://localhost:3000 to open ScholarScout AI.
+
+Fill in or adjust your Student Profile in the left sidebar (age, CGPA/percentage, education level, skills, courses, experience, and career interests).
+
+Click Update & Re-Scout (or Discover) to query http://localhost:8000 and explore results across Discover, Career Guidance, AI Research, and Tracker.
+
+🧩 Core Modules
+Module / Path	Responsibility
+curator/app.py	API / application interface layer
+curator/main.py	Backend entry point and server startup
+curator/engine.py	Opportunity curation, eligibility evaluation, and synthesis logic
+curator/scrapers.py	Collects opportunity and research data from web sources
+curator/citations.py	Generates source references and academic citations
+curator/database.py	Handles persistence for bookmarks, history, and records
+curator/models.py	Defines structured data models and schemas
+web/src/app/page.tsx	Main interactive workspace (Discover, Career Guidance, AI Research, Tracker, History, Evaluation)
+🔧 Quick Troubleshooting
+Backend not reachable: Verify the backend is listening on http://localhost:8000 and allows requests from http://localhost:3000.
+
+Port conflict: Run Next.js on a different port with npm run dev -- -p 3001, or update API_BASE in web/src/app/page.tsx if your backend runs on another host/port.
+
+🔮 Future Scope
+Expanded live portal connectors and automated deadline alerts
+
+Deeper multi-document / PDF requirement parsing
+
+Exportable application checklists and citation bundles (IEEE / BibTeX)
+
+Saved multi-profile presets for different academic stages
+
+👩‍💻 Contributors
+Developed as an academic project.
+
+📄 License
+License not yet specified.
