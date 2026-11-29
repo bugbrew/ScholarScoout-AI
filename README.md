@@ -96,12 +96,14 @@ cd web
 npm install
 npm run dev
 ```
-### 5. Open and Use the App
+5. Open and Use the App
 Visit http://localhost:3000 to open ScholarScout AI.
 
 Fill in or adjust your Student Profile in the left sidebar (age, CGPA/percentage, education level, skills, courses, experience, and career interests).
 
 Click Update & Re-Scout (or Discover) to query http://localhost:8000 and explore results across Discover, Career Guidance, AI Research, and Tracker.
+
+--- 
 
 ### 🧩 Core Modules
 Module / Path	Responsibility
@@ -114,10 +116,14 @@ curator/database.py	Handles persistence for bookmarks, history, and records
 curator/models.py	Defines structured data models and schemas
 web/src/app/page.tsx	Main interactive workspace (Discover, Career Guidance, AI Research, Tracker, History, Evaluation)
 
+---
+
 ### 🔧 Quick Troubleshooting
 Backend not reachable: Verify the backend is listening on http://localhost:8000 and allows requests from http://localhost:3000.
 
 Port conflict: Run Next.js on a different port with npm run dev -- -p 3001, or update API_BASE in web/src/app/page.tsx if your backend runs on another host/port.
+
+---
 
 ### 🔮 Future Scope
 Expanded live portal connectors and automated deadline alerts
@@ -128,8 +134,12 @@ Exportable application checklists and citation bundles (IEEE / BibTeX)
 
 Saved multi-profile presets for different academic stages
 
+---
+
 ### 👩‍💻 Contributors
 Developed as an academic project.
+
+---
 
 ### 📄 License
 License not yet specified.
